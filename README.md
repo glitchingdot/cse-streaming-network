@@ -77,13 +77,13 @@ python src/music_network/__init__.py
 ```
 
 ### File Descriptions
-`.env`: Stores environment variables for Spotify API authentication
-`__init__.py`: Main file that calls modules
-`api.py`: Creates API calls and interprets responses
-`cache.py`: Middle-layer module that handles caching of API calls to improve speed and prevent rate limiting
+`.env`: Stores environment variables for Spotify API authentication  
+`__init__.py`: Main file that calls modules  
+`api.py`: Creates API calls and interprets responses  
+`cache.py`: Middle-layer module that handles caching of API calls to improve speed and prevent rate limiting  
 `collaboration.py`: Creates Pandas dataframes representing collaborations between artists.
-`data.py`: Creates classes to represent API data structures
-`history.py`: Manages loading and summarization of streaming history data
-`network.py`: Manages network creation, exporting, and analysis
-`test.py`: 
+`data.py`: Creates classes to represent API data structures  
+`history.py`: Manages loading and summarization of streaming history data  
+`network.py`: Manages network creation, exporting, and analysis  
+`test.py`: Testing functionality for modules
 `visualize.py`: Data visualization functions

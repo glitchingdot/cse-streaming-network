@@ -85,5 +85,5 @@ python src/music_network/__init__.py
 `data.py`: Creates classes to represent API data structures  
 `history.py`: Manages loading and summarization of streaming history data  
 `network.py`: Manages network creation, exporting, and analysis  
-`test.py`: Testing functionality for modules
+`test.py`: Testing functionality for modules  
 `visualize.py`: Data visualization functions

@@ -10,19 +10,21 @@ import collaboration
 
 if __name__ == "__main__":
     # History Test
-    df = history.load_history("Spotify Extended Streaming History")
+    df = history.load_history()
     plays = history.plays_per_container(
-        df, "master_metadata_album_artist_name"
+        df, history.HistorySelectors.ARTIST_NAME
     )
+
     plays = plays.reset_index(drop=True)
 
     # EDEN top artist?
-    assert plays.loc[0, "master_metadata_album_artist_name"] == "EDEN"
+    assert plays.loc[0, history.HistorySelectors.ARTIST_NAME] == "EDEN"
 
     # API Test
     porter_robinson = "3dz0NnIZhtKKeXZxLOxCam"
 
-    porter_collab = collaboration.make_collaboration_df(porter_robinson, "")
+    info = collaboration.make_info_dict(porter_robinson)
+    porter_collab = collaboration.make_collaboration_df(porter_robinson, info)
 
     # No self collaborations in the dataset?
     assert porter_robinson not in porter_collab["collaborator_id"]

@@ -114,6 +114,7 @@ class Track:
         self._id = track_id
         self._name = ""
         self._uri = ""
+        self._play_count = 0
 
         self._album: Album
         self._artists: list[Artist] = []
@@ -145,7 +146,10 @@ class Track:
     def get_artists(self) -> list[Artist]:
         return self._artists
 
-    def is_artist_id_in_track(self, artist_id) -> bool:
+    def add_play(self, plays=1):
+        self._play_count += plays
+
+    def has_artist_id(self, artist_id) -> bool:
         for artist in self._artists:
             if artist_id == artist.get_id():
                 return True

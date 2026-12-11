@@ -1,4 +1,5 @@
 # Collaboration and Connection Within Spotify
+A CSE project created to analyze and visualize Spotify streaming and API data.
 
 ## How to Use
 

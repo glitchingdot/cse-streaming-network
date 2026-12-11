@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 session = requests.session()
+cache_requests_only = False
 
 
 def make_cached_call(
@@ -34,21 +35,28 @@ def make_cached_call(
         with open(cache_path, "r") as f:
             return json.load(f)
     else:
-        print(f"Loading {url}{qstr} from Spotify!")
+        if not cache_requests_only:
+            print(f"Loading {url}{qstr} from Spotify!")
 
-        resp = session.get(url=url, params=params)
+            resp = session.get(url=url, params=params)
 
-        if resp.status_code != 200:
-            print(f"Error {resp.status_code}: {resp.reason} on {url}{qstr}")
-            return None
+            if resp.status_code != 200:
+                print(
+                    f"Error {resp.status_code}: {resp.reason} on {url}{qstr}"
+                )
+                return None
 
-        data = resp.json()
+            data = resp.json()
 
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(cache_path, "w+") as f:
-            json.dump(data, f)
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(cache_path, "w+") as f:
+                json.dump(data, f)
 
-        return data
+            return data
+        else:
+            print(
+                f"{url}{qstr} is not in cache while cache_requests_only is T!"
+            )
 
 
 def get_all_cached_artist_ids():

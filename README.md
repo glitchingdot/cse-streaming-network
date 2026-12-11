@@ -24,10 +24,11 @@ dependencies = [
     "seaborn>=0.13.2",
 ]
 ```
-### If you are a CSE TA
+# ***If you are a CSE TA***
 To recreate the conditions of the report, download `cache.zip` and `Spotify Extended Streaming History.zip` from Gradescope. Extract into the root directory of the project. The root directory should appear as the following:
 ```zsh
 .
+├── .env
 ├── README.md
 ├── Spotify Extended Streaming History/
 ├── cache/
@@ -40,8 +41,15 @@ Proceed to [Running](#running) for information on how to run the project.
 
 ### If you are **NOT** a CSE TA
 Download your Extended Streaming History from Spotify, and extract it into root directory of the project.
+Create a .env file with the following format in the root directory of the project.
+```python
+CLIENT_ID = your_client_id
+CLIENT_SECRET = your_client_secret
+```
+You should now have the following directory structure:
 ```zsh
 .
+├── .env
 ├── README.md
 ├── Spotify Extended Streaming History/
 ├── lib/
@@ -52,7 +60,30 @@ Download your Extended Streaming History from Spotify, and extract it into root 
 Proceed to [Running](#running) for information on how to run the project.
 
 ### Running
+# ***If you are a CSE TA***: 
+Update cache.py line 13 from
+```
+cache_requests_only = False 
+```
+to
+```
+cache_requests_only = True 
+```
+to only request data from the cache. ***This will prevent rate limiting and recreate the results of the report.***
+
 From the **root directory** of the project, run
 ```zsh
 python src/music_network/__init__.py
 ```
+
+### File Descriptions
+`.env`: Stores environment variables for Spotify API authentication
+`__init__.py`: Main file that calls modules
+`api.py`: Creates API calls and interprets responses
+`cache.py`: Middle-layer module that handles caching of API calls to improve speed and prevent rate limiting
+`collaboration.py`: Creates Pandas dataframes representing collaborations between artists.
+`data.py`: Creates classes to represent API data structures
+`history.py`: Manages loading and summarization of streaming history data
+`network.py`: Manages network creation, exporting, and analysis
+`test.py`: 
+`visualize.py`: Data visualization functions

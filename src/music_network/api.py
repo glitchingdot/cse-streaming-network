@@ -9,6 +9,7 @@ import base64
 import urllib.parse
 
 from dotenv import load_dotenv
+from typing import Any
 
 import data
 import cache
@@ -36,9 +37,8 @@ def format_client_information():
 
 def authorize_client_credentials_flow() -> str | None:
     """
-    Authorizes with Spotify's API. Returns
-    an access token to provide with future
-    calls.
+    Authorizes with Spotify's API. Returns an access token to provide with
+    future calls.
     """
     headers = {
         "Authorization": format_client_information(),
@@ -57,39 +57,43 @@ def authorize_client_credentials_flow() -> str | None:
         print("Authorized!")
         return response.json()["access_token"]
     else:
+        print(f"Error {response.status_code}, {response.reason}")
         return None
 
 
-def get_artist_from_id(artist_id: str, token: str):
+def get_artist_from_id(artist_id: str) -> dict[str, Any] | None:
     """
     Takes in an artist id and returns an artist's API JSON either from
-    the Spotify API or from cached files. Requires an authentication token as
-    a string.
+    the Spotify API or from cached files.
     """
     return cache.make_cached_call(
-        "https://api.spotify.com/v1/artists/{}", artist_id, token
+        "https://api.spotify.com/v1/artists/{}", artist_id,
     )
 
 
-def get_track_from_id(track_id: str, token):
+def get_track_from_id(track_id: str) -> dict[str, Any] | None:
     """
     Takes in an album id and returns the album's API JSON either from
-    the Spotify API or from cached files. Requires an authentication token as
-    a string.
+    the Spotify API or from cached files.
     """
     return cache.make_cached_call(
-        "https://api.spotify.com/v1/tracks/{}", track_id, token
+        "https://api.spotify.com/v1/tracks/{}", track_id,
     )
 
 
 def get_albums_from_artist_id(
-    artist_id: str, token: str, offset: int = 0, albums: list[data.Album] = []
-):
+    artist_id: str,
+    offset: int = 0,
+    albums: list[data.Album] | None = None,
+) -> list[data.Album]:
     """
     Gets all Albums owned by a given artist_id either from the API or local
     cache. Returns a list of Albums containing the id and name of each album
-    owned by the artist. Requires an authentication token as a string.
+    owned by the artist.
     """
+
+    if albums is None:
+        albums = []
 
     url = "https://api.spotify.com/v1/artists/{}/albums"
 
@@ -99,7 +103,10 @@ def get_albums_from_artist_id(
         "offset": offset,
     }
 
-    resp_json = cache.make_cached_call(url, artist_id, token, params=params)
+    resp_json = cache.make_cached_call(url, artist_id, params=params)
+
+    if resp_json is None:
+        return albums
 
     items = resp_json["items"]
     for item in items:
@@ -122,7 +129,7 @@ def get_albums_from_artist_id(
 
         new_offset = parsed_queries["offset"]
         get_albums_from_artist_id(
-            artist_id, token, offset=new_offset, albums=albums
+            artist_id, offset=new_offset, albums=albums
         )
 
     return albums
@@ -130,25 +137,30 @@ def get_albums_from_artist_id(
 
 def get_album_tracks(
     album: data.Album,
-    token: str,
     offset: int = 0,
-    tracks: list[data.Track] = [],
+    tracks: list[data.Track] | None = None,
 ):
     """
     Gets all tracks owned by a given Album object either from the API or local
-    cache. Returns a list of Tracks. Requires an authentication token as
-    a string.
+    cache. Returns a list of Tracks.
     """
+
+    if tracks is None:
+        tracks = []
 
     url = "https://api.spotify.com/v1/albums/{}/tracks"
     album_id = album.get_id()
 
+    limit = 50
     params = {
-        "limit": 50,
-        "offset": offset,
+        "limit": str(limit),
+        "offset": str(offset),
     }
 
-    resp_json = cache.make_cached_call(url, album_id, token, params=params)
+    resp_json = cache.make_cached_call(url, album_id, params=params)
+
+    if resp_json is None:
+        return tracks
 
     items = resp_json["items"]
     for item in items:
@@ -175,6 +187,6 @@ def get_album_tracks(
 
         new_offset = parsed_queries["offset"]
 
-        get_album_tracks(album, token, offset=new_offset, tracks=tracks)
+        get_album_tracks(album, offset=new_offset, tracks=tracks)
 
     return tracks

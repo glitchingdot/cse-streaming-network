@@ -272,6 +272,19 @@ wheels = [
 ]
 
 [[package]]
+name = "infomap"
+version = "2.16.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f7/32/5d665ea677565dd0799161ee7d50c0b1cfa77ae64a32a8175d226206260b/infomap-2.16.1.tar.gz", hash = "sha256:887ae4a0354c3ef4e145d9d95eb241476601654d901994f15bbdbe7f64c57c17", size = 824421, upload-time = "2026-11-28T11:23:24.933Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/82/6a/a2b178cae11ebd0f6ade498341028609a9f65ed1555e10998ac68b954ced/infomap-2.16.1-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:676918011774a03313b09549d292f1dd69b4e830dc44d231b717acee6bde2c3d", size = 1441553, upload-time = "2026-11-28T11:23:15.897Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/01/066e0bc086aaf9f1f274c31c97672332201b6bf8a024bf975c9aaf64d21f/infomap-2.16.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:74ba48a47455d91bd146cd0d32ab8095e9afd61970af450d11da9a963ed232fe", size = 21408741, upload-time = "2026-11-28T11:23:17.564Z" },
+    { url = "https://files.pythonhosted.org/packages/c3/75/dda3a59776b0b29416abb3a9d43f1409c1ff030b398aaaeea9ed26494359/infomap-2.16.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2103a9580bf7fc4a91f36a275ff56811946471f7ee4ce963c822aba29bd9c9bd", size = 21980046, upload-time = "2026-11-28T11:23:20.069Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/e9/adaac39d91cd26f98ad20239dcb4f9d8d8be094614b62e56bfbd7b215f7f/infomap-2.16.1-cp314-cp314-win32.whl", hash = "sha256:15142376004142f34c83df2e3904dbffe152c0d2a9061e6dcf6bedb9c76dd7f4", size = 1106173, upload-time = "2026-11-28T11:23:22.405Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/30/346c2963031b1e25a37a2c8a23a3600aabbbd25e7ada000b0bdb8b9b7817/infomap-2.16.1-cp314-cp314-win_amd64.whl", hash = "sha256:39dd5f93c05bd11a53f7adcc156aa41a0b0f6c5d7ec6b211c29cd9b1ee0c9f36", size = 1238196, upload-time = "2026-11-28T11:23:23.656Z" },
+]
+
+[[package]]
 name = "ipython"
 version = "9.18.1"
 source = { registry = "https://pypi.org/simple" }
@@ -563,6 +576,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "flake8" },
+    { name = "infomap" },
     { name = "matplotlib" },
     { name = "networkx" },
     { name = "pandas" },
@@ -576,6 +590,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "flake8", specifier = ">=7.5.0" },
+    { name = "infomap", specifier = ">=2.16.1" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "networkx", specifier = ">=3.7" },
     { name = "pandas", specifier = ">=3.1.1" },

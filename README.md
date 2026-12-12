@@ -25,23 +25,24 @@ dependencies = [
 ]
 ```
 # ***If you are a CSE TA***
-To recreate the conditions of the report, download `cache.zip` and `Spotify Extended Streaming History.zip` from Gradescope. Extract into the root directory of the project. The root directory should appear as the following:
+To recreate the conditions of the report, download `cache.zip`, `Spotify Extended Streaming History.zip`, and `.env` from Gradescope. Extract into the root directory of the project, and place `.env` into the `src/music-network` folder. The root directory should appear as the following:
 ```zsh
 .
-├── .env
 ├── README.md
 ├── Spotify Extended Streaming History/
 ├── cache/
 ├── lib/
 ├── pyproject.toml
-├── src
+├── src/
+    ├── music-network/
+        ├── .env
 └── uv.lock
 ```
 Proceed to [Running](#running) for information on how to run the project.
 
 ### If you are **NOT** a CSE TA
 Download your Extended Streaming History from Spotify, and extract it into root directory of the project.
-Create a .env file with the following format in the root directory of the project.
+Create a .env file with the following format in the `src/music-network` folder.
 ```python
 CLIENT_ID = your_client_id
 CLIENT_SECRET = your_client_secret
@@ -49,12 +50,14 @@ CLIENT_SECRET = your_client_secret
 You should now have the following directory structure:
 ```zsh
 .
-├── .env
 ├── README.md
 ├── Spotify Extended Streaming History/
+├── cache/
 ├── lib/
 ├── pyproject.toml
-├── src
+├── src/
+    ├── music-network/
+        ├── .env
 └── uv.lock
 ```
 Proceed to [Running](#running) for information on how to run the project.

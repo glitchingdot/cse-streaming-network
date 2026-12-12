@@ -8,7 +8,6 @@ import pandas as pd
 import networkx as nx
 import history
 import infomap
-import visualize
 
 from pyvis.network import Network
 

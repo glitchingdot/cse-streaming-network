@@ -56,8 +56,6 @@ def main():
     visualize.visualize_community_size_dist(rdf)
 
 
-
-
 if __name__ == "__main__":
     try:
         cache.session.headers.update(

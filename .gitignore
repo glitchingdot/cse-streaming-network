@@ -23,3 +23,5 @@ full.csv
 
 # 3D Files
 export/
+cache.zip
+.gitignore

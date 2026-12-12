@@ -14,7 +14,12 @@ import history
 sns.set_theme()
 
 
-def visualize_top_artists_by_streams(count: int = 10):
+def visualize_top_artists_by_streams(count: int = 10) -> None:
+    """
+    This function takes in a count of top artists as an int, and plots the top
+    artists by the number of total streams as a bar chart. Saves to a file
+    Top_X_By_Streams.png
+    """
     df = history.load_history()
 
     plays = history.plays_per_container(
@@ -39,7 +44,12 @@ def visualize_top_artists_by_streams(count: int = 10):
     plt.show()
 
 
-def visualize_dist(min_play_count: int = 10):
+def visualize_dist(min_play_count: int = 10) -> None:
+    """
+    This function takes in a minimum play count as an int, and plots the
+    distribution of artists with streams about the minimum as a hisogram.
+    PlayDistribution.png
+    """
     df = history.load_history()
     print(df[history.HistorySelectors.TRACK_URI])
     print(df.columns)
@@ -70,7 +80,12 @@ def visualize_dist(min_play_count: int = 10):
     plt.show()
 
 
-def visualize_community_size_dist(df: pd.DataFrame):
+def visualize_community_size_dist(df: pd.DataFrame) -> None:
+    """
+    This function takes in an InfoMap results Pandas dataframe, and plots the
+    distribution of community sizes while removing outliers. Saves as a file
+    to Community_Sizes.png
+    """
     sizes = df.groupby("module_id", as_index=False).size()
     filtered_sizes = sizes[sizes["size"] > 1]
     sorted_sizes = filtered_sizes.sort_values("size", ascending=False)
@@ -104,14 +119,23 @@ def visualize_community_size_dist(df: pd.DataFrame):
 
 def get_top_artists_of_modules(
     df: pd.DataFrame, module_count: int = 4, artist_count: int = 3
-):
+) -> pd.DataFrame:
+    """
+    This function takes in an InfoMap results Pandas dataframe, and an
+    optional module count and artist count both as ints. Returns a
+    dataframe representing the top artists by flow of the top modules by flow.
+    """
     df = df.sort_values("flow", ascending=False)
     groups = df.groupby("module_id").head(artist_count)
     groups = groups.sort_values(["module_id", "flow"], ascending=[True, False])
     return groups.head(module_count * artist_count)
 
 
-def describe_module_sizes(result: infomap.Result):
+def describe_module_sizes(result: infomap.Result) -> pd.Series:
+    """
+    This function takes in an InfoMap results object, and returns a
+    statistical summary of the module sizes as a Series.
+    """
     df = result.to_dataframe()
     grp = df.groupby("module_id", as_index=False).size()
 
@@ -125,7 +149,12 @@ def describe_module_sizes(result: infomap.Result):
     return effective_modules["size"].describe()
 
 
-def visualize_module_flow(df: pd.DataFrame, count: int = 10):
+def visualize_module_flow(df: pd.DataFrame, count: int = 10) -> None:
+    """
+    This function takes in an InfoMap results Pandas dataframe, and an
+    optional count of modules to plot. Plots the top modules by flow as a
+    bar chart and saves to Top_X_Module_Flow.png.
+    """
     grp = df[["module_id", "flow"]].groupby("module_id", as_index=False).sum()
     grp = grp.sort_values("flow", ascending=False)
 
@@ -136,11 +165,16 @@ def visualize_module_flow(df: pd.DataFrame, count: int = 10):
     ax.set_title(f"Top {count} Modules by Flow")
 
     plt.tight_layout()
-    plt.savefig(f"Top_{count}_Artist_Flow.png")
+    plt.savefig(f"Top_{count}_Module_Flow.png")
     plt.show()
 
 
-def visualize_top_artist_flow(df: pd.DataFrame, count: int = 10):
+def visualize_top_artist_flow(df: pd.DataFrame, count: int = 10) -> None:
+    """
+    This function takes in an InfoMap results Pandas dataframe, and an
+    optional count of modules to plot. Plots the top artists by flow as a
+    bar chart and saves to Top_X_Artist_Flow.png.
+    """
     df = df.nlargest(count, "flow")
 
     ax = sns.barplot(data=df, y="name", x="flow")
@@ -156,7 +190,12 @@ def visualize_top_artist_flow(df: pd.DataFrame, count: int = 10):
     plt.show()
 
 
-def visualize_out_degree_distribution(G: networkx.DiGraph):
+def visualize_out_degree_distribution(G: networkx.DiGraph) -> None:
+    """
+    This function takes in a NetworkX directed graph, and plots the top
+    out degree distribution as a histogram while removing outliers.
+    Saves to a file Out_Degree_Distribution.png.
+    """
     degrees = pd.DataFrame(
         {
             "node":  [node for node in G.nodes],

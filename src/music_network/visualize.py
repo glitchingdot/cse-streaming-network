@@ -180,6 +180,8 @@ def visualize_out_degree_distribution(G: networkx.DiGraph):
         degrees["out"].between(lower_bound, upper_bound)
     ]
 
+    print(degrees[degrees["out"] > upper_bound].sort_values("out"))
+
     ax = sns.histplot(
         data=filtered_df, x="out", discrete=True,
     )

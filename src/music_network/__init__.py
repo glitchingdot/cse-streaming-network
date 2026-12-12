@@ -8,8 +8,7 @@ import collaboration
 import network
 import cache
 import api
-
-from visualize import visualize_collaboration_counts
+import visualize
 
 
 def main():
@@ -42,15 +41,32 @@ def main():
 
     artists = cache.get_all_cached_artist_ids()
     df, info_df = collaboration.make_artist_df(artists)
-    network.make_pruned_network(df, info_df)
-    visualize_collaboration_counts(df)
+    G, result = network.make_pruned_network(df, info_df)
+    rdf = result.to_dataframe()
+
+    visualize.visualize_dist()
+    visualize.visualize_top_artists_by_streams()
+
+    print(visualize.describe_module_sizes(result))
+    print(visualize.get_top_artists_of_modules(rdf))
+
+    visualize.visualize_module_flow(rdf)
+    visualize.visualize_top_artist_flow(rdf)
+    visualize.visualize_out_degree_distribution(G)
+    visualize.visualize_community_size_dist(rdf)
+
+
 
 
 if __name__ == "__main__":
     try:
-        cache.session.headers.update({
-            "Authorization": f"Bearer {api.authorize_client_credentials_flow()}"
-        })
+        cache.session.headers.update(
+            {
+                "Authorization":
+                f"Bearer {api.authorize_client_credentials_flow()}"
+            }
+        )
+        cache.cache_requests_only = True
 
         main()
     finally:

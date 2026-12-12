@@ -8,6 +8,7 @@ import pandas as pd
 import networkx as nx
 import history
 import infomap
+import visualize
 
 from pyvis.network import Network
 
@@ -37,9 +38,7 @@ def node_attributes_from_history(G: nx.Graph) -> None:
             G.nodes[artist]["color"] = "red"
 
 
-def add_node_attributes(
-    G: nx.Graph, info_df: pd.DataFrame
-):
+def add_node_attributes(G: nx.Graph, info_df: pd.DataFrame):
     for idx, node in enumerate(G.nodes):
         print(f"{idx} / {len(G.nodes)}")
 
@@ -52,12 +51,12 @@ def add_node_attributes(
 
 
 def export_digraph_with_degree(G: nx.DiGraph, prefix: str = ""):
-    nx.write_pajek(G, f"{prefix}-full-directed.net")
+    nx.write_pajek(G, f"{prefix}-directed.net")
     pd.DataFrame(G.out_degree).to_csv(f"{prefix}-directed-outdeg.csv")
     pd.DataFrame(G.in_degree).to_csv(f"{prefix}-directed-indeg.csv")
 
 
-def export_pyvis(filepath, G):
+def export_pyvis(filepath, G: nx.DiGraph):
     net = Network(notebook=False, height="1500px", select_menu=True)
     net.from_nx(G)
     net.show_buttons()
@@ -67,12 +66,31 @@ def export_pyvis(filepath, G):
     net.save_graph(filepath)
 
 
-def make_pruned_network(df: pd.DataFrame, info_df: pd.DataFrame):
+def infomap_results(G: nx.DiGraph, seed=3, num_trials=20):
+    result = infomap.run(
+        G,
+        seed=seed,
+        num_trials=num_trials,
+        directed=True,
+    )
+
+    print(f"Nodes: {len(G.nodes)}, Edges: {len(G.edges)}")
+    print(f"Top-level modules: {result.num_top_modules}")
+    print(f"Effective Top Modules: {result.effective_num_top_modules}")
+    print(f"Levels: {result.num_levels}")
+    print(f"Codelength: {result.codelength:.4f} bits/step")
+    print(f"Relative Codelength Savings: {result.relative_codelength_savings}")
+    print(result.effective_num_top_modules)
+
+    return result
+
+
+def make_pruned_network(
+    df: pd.DataFrame, info_df: pd.DataFrame
+) -> tuple[nx.DiGraph, infomap.Result]:
     """
-    Takes in a collaboration DataFrame and filepath and saves a
-    pyvis interactive network visualization to the filepath. The
-    generated network is pruned of leaf nodes. Leaf nodes are nodes
-    with only one collaborative partner.
+    Takes in a collaboration DataFrame and filepath and returns a
+    directed network and InfoMap analysis results.
     """
     df = df.rename(columns={"track_name": "title", "play_count": "value"})
 
@@ -81,19 +99,21 @@ def make_pruned_network(df: pd.DataFrame, info_df: pd.DataFrame):
         source="artist_name",
         target="collaborator_name",
         edge_key="track_id",
-        # edge_attr=["title", "value",],
-        create_using=nx.DiGraph
+        create_using=nx.DiGraph,
     )
 
     add_node_attributes(G, info_df)
 
+    # Data cleaning to remove radio station
+    G.remove_node("On The Radar")
+    G.remove_nodes_from(list(nx.isolates(G)))
+
     if len(G) < 1:
         print("Recieved empty graph!")
 
-    result = infomap.run(G, seed=0, num_trials=20)
+    result = infomap_results(G)
 
-    export_digraph_with_degree(G, "full")
-    export_digraph_with_degree(nx.k_core(G, 2), "2-core")
-    export_pyvis("nx.html", G)
+    nx.write_pajek(G, "full-directed.net")
+    nx.write_edgelist(G, "edgelist.edgelist")
 
-    return G
+    return G, result

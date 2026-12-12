@@ -61,7 +61,7 @@ Proceed to [Running](#running) for information on how to run the project.
 
 ### Running
 # ***If you are a CSE TA***: 
-Update cache.py line 13 from
+Update `__init__.py`
 ```
 cache_requests_only = False 
 ```

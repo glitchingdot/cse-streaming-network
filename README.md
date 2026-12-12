@@ -25,7 +25,7 @@ dependencies = [
 ]
 ```
 # ***If you are a CSE TA***
-To recreate the conditions of the report, download `cache.zip`, `Spotify Extended Streaming History.zip`, and `.env` from Gradescope. Extract into the root directory of the project, and place `.env` into the `src/music-network` folder. The root directory should appear as the following:
+To recreate the conditions of the report, download `cache.zip`, `Spotify Extended Streaming History.zip`, and `.env` from the `datalink.md` file in Gradescope. Extract the zip files into the root directory of the project, and place `.env` into the `src/music-network` folder. The root directory should appear as the following:
 ```zsh
 .
 ├── README.md
